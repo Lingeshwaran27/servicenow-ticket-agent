@@ -1,0 +1,29 @@
+{
+  "id": "${{AAD_APP_OBJECT_ID}}",
+  "appId": "${{AAD_APP_CLIENT_ID}}",
+  "displayName": "sn-ticket-agent-oauth",
+  "identifierUris": [
+    "api://${{AAD_APP_CLIENT_ID}}"
+  ],
+  "signInAudience": "AzureADMyOrg",
+  "api": {
+    "requestedAccessTokenVersion": 2,
+    "oauth2PermissionScopes": [
+      {
+        "adminConsentDescription": "Allow Copilot to access ServiceNow Ticket API",
+        "adminConsentDisplayName": "Access Ticket API",
+        "id": "${{AAD_APP_ACCESS_AS_USER_PERMISSION_ID}}",
+        "isEnabled": true,
+        "type": "User",
+        "userConsentDescription": "Allow Copilot to access ServiceNow Ticket API",
+        "userConsentDisplayName": "Access Ticket API",
+        "value": "access_as_user"
+      }
+    ]
+  },
+  "web": {
+    "redirectUris": [
+      "https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect"
+    ]
+  }
+}

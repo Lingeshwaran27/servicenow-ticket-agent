@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "ServiceNow Ticket Agent",
+    "description": "API to create, retrieve and delete ServiceNow incidents",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://sunniest-elwanda-tiddly.ngrok-free.dev"
+    }
+  ],
+  "paths": {
+    "/agent/tickets": {
+      "post": {
+        "operationId": "createTicket",
+        "summary": "Create a new ticket",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "short_description": { "type": "string" },
+                  "description": { "type": "string" },
+                  "urgency": { "type": "string" }
+                },
+                "required": ["short_description", "description"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Ticket created" }
+        }
+      }
+    },
+    "/agent/tickets/{number}": {
+      "get": {
+        "operationId": "getTicket",
+        "summary": "Get a ticket",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Ticket retrieved" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTicket",
+        "summary": "Delete a ticket",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Ticket deleted" }
+        }
+      }
+    }
+  },
+  "components": {
+  "securitySchemes": {
+    "oauth2": {
+      "type": "oauth2",
+      "flows": {
+        "authorizationCode": {
+          "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+          "tokenUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+          "scopes": {
+            "access_as_user": "Access API"
+          }
+        }
+      }
+    }
+  }
+},
+"security": [
+  {
+    "oauth2": ["access_as_user"]
+  }
+]
+}

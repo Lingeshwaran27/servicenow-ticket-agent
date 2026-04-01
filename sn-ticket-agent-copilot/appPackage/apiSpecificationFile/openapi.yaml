@@ -1,0 +1,113 @@
+openapi: 3.0.4
+info:
+  title: ServiceNow Ticket Agent - Subset
+  description: "API to create, retrieve and delete ServiceNow incidents"
+  version: "1.0"
+servers:
+  - url: https://tk0pbshn-3000.inc1.devtunnels.ms/agent
+paths:
+  /tickets:
+    post:
+      summary: Create a new ticket
+      operationId: createTicket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - short_description
+                - description
+              type: object
+              properties:
+                short_description:
+                  type: string
+                description:
+                  type: string
+                urgency:
+                  type: string
+                  enum: ["1", "2", "3"]
+                  description: "The urgency of the ticket: 1 (High), 2 (Medium), 3 (Low/Default). Always provide as a number string."
+        required: true
+      security:
+        - oAuth2AuthCode: []
+      responses:
+        "200":
+          description: Ticket created
+
+    get:
+      summary: Get all tickets
+      operationId: getAllTickets
+      security:
+        - oAuth2AuthCode: []
+      responses:
+        "200":
+          description: List of all tickets
+
+  "/tickets/{number}":
+    get:
+      summary: Get a ticket
+      operationId: getTicket
+      parameters:
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - oAuth2AuthCode: []
+      responses:
+        "200":
+          description: Ticket retrieved
+
+    patch:
+      summary: Update a ticket
+      operationId: updateTicket
+      parameters:
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                short_description:
+                  type: string
+                description:
+                  type: string
+                urgency:
+                  type: string
+                  enum: ["1", "2", "3"]
+      security:
+        - oAuth2AuthCode: []
+      responses:
+        "200":
+          description: Ticket updated
+
+    delete:
+      summary: Delete a ticket
+      operationId: deleteTicket
+      parameters:
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - oAuth2AuthCode: []
+      responses:
+        "200":
+          description: Ticket deleted
+components:
+  securitySchemes:
+    oAuth2AuthCode:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{AAD_APP_CLIENT_ID}}/access_as_user: Access Ticket API

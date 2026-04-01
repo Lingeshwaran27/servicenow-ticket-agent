@@ -1,0 +1,51 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.3/schema.json",
+    "schema_version": "v2.3",
+    "name_for_human": "ServiceNow Ticket Agenttt",
+    "description_for_human": "API to create, retrieve and delete ServiceNow incidents",
+    "description_for_model": "API to create, retrieve and delete ServiceNow incidents",
+    "contact_email": "publisher-email@example.com",
+    "namespace": "snticketagentcopilot",
+    "capabilities": {},
+    "functions": [
+        {
+            "name": "createTicket",
+            "description": "Create a new ticket"
+        },
+        {
+            "name": "deleteTicket",
+            "description": "Delete a ticket"
+        },
+        {
+            "name": "getTicket",
+            "description": "Get a ticket"
+        },
+        {
+            "name": "updateTicket",
+            "description": "Update a ticket"
+        },
+        {
+            "name": "getAllTickets",
+            "description": "Get all tickets"
+        }
+    ],
+    "runtimes": [
+        {
+            "type": "OpenApi",
+            "auth": {
+                "type": "OAuthPluginVault",
+                "reference_id": "${{OAUTH2AUTHCODE_CONFIGURATION_ID}}"
+            },
+            "spec": {
+                "url": "apiSpecificationFile/openapi.yaml"
+            },
+            "run_for_functions": [
+                "createTicket",
+                "getTicket",
+                "updateTicket",
+                "deleteTicket",
+                "getAllTickets"
+            ]
+        }
+    ]
+}
